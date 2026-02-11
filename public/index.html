@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeetCode 250 - 30 Day Challenge Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <h1>NeetCode 250</h1>
+                <span class="badge">35-Day Challenge</span>
+            </div>
+            <div class="header-actions">
+                <button id="syncStatus" class="btn btn-secondary" title="Sync Status">
+                    <span class="icon">☁️</span> <span id="syncText">Synced</span>
+                </button>
+                <button id="notificationBtn" class="btn btn-secondary">
+                    <span class="icon">🔔</span> Enable Notifications
+                </button>
+                <button id="resetBtn" class="btn btn-danger">
+                    <span class="icon">🔄</span> Reset Progress
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <section class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="currentDay">1</span>
+                    <span class="stat-label">Current Day</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="solvedCount">0</span>
+                    <span class="stat-label">Problems Solved</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="progressPercent">0%</span>
+                    <span class="stat-label">Progress</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="streakCount">0</span>
+                    <span class="stat-label">Day Streak</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Bar -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <span>Overall Progress</span>
+                <span id="progressText">0 / 250 problems</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <!-- Today's Schedule -->
+        <section class="today-schedule" id="todaySchedule">
+            <h2>📆 Today's Schedule</h2>
+            <div class="schedule-content" id="scheduleContent">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="calendar">📅 Calendar View</button>
+            <button class="tab" data-tab="problems">📝 All Problems</button>
+            <button class="tab" data-tab="analytics">📊 Analytics</button>
+            <button class="tab" data-tab="settings">⚙️ Settings</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="main-content">
+            <!-- Calendar View -->
+            <div class="tab-content active" id="calendar">
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- All Problems -->
+            <div class="tab-content" id="problems">
+                <div class="filter-bar">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="solved">Solved</option>
+                        <option value="unsolved">Unsolved</option>
+                    </select>
+                    <input type="text" id="searchInput" placeholder="Search problems...">
+                </div>
+                <div class="problems-list" id="problemsList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="tab-content" id="analytics">
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Category Progress</h3>
+                        <div id="categoryProgress">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Daily Progress Chart</h3>
+                        <div id="dailyChart">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Weak Areas</h3>
+                        <div id="weakAreas">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Time Investment</h3>
+                        <div id="timeStats">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="tab-content" id="settings">
+                <div class="settings-section">
+                    <h3>🕐 Study Reminders</h3>
+                    <div class="setting-row">
+                        <label>Morning Reminder (Before Work)</label>
+                        <input type="time" id="morningReminder" value="07:00">
+                    </div>
+                    <div class="setting-row">
+                        <label>Lunch Break Reminder</label>
+                        <input type="time" id="lunchReminder" value="12:30">
+                    </div>
+                    <div class="setting-row">
+                        <label>Evening Reminder</label>
+                        <input type="time" id="eveningReminder" value="19:00">
+                    </div>
+                    <button id="saveReminders" class="btn btn-primary">Save Reminders</button>
+                </div>
+                <div class="settings-section">
+                    <h3>📅 Start Date</h3>
+                    <div class="setting-row">
+                        <label>Challenge Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <button id="saveStartDate" class="btn btn-primary">Set Start Date</button>
+                </div>
+                <div class="settings-section">
+                    <h3>📅 Add to Calendar</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 12px;">Download an ICS file to import all 30 days into your calendar (Google Calendar, Outlook, Apple Calendar)</p>
+                    <div class="button-group">
+                        <button id="exportCalendar" class="btn btn-primary">📅 Download Calendar (.ics)</button>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>📤 Export/Import Data</h3>
+                    <div class="button-group">
+                        <button id="exportData" class="btn btn-secondary">Export Progress</button>
+                        <button id="importData" class="btn btn-secondary">Import Progress</button>
+                        <input type="file" id="importFile" style="display: none" accept=".json">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Day Detail Modal -->
+        <div class="modal" id="dayModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Day 1</h2>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Modal -->
+        <div class="floating-timer" id="floatingTimer">
+            <div class="timer-display">
+                <span id="timerValue">00:00:00</span>
+            </div>
+            <div class="timer-controls">
+                <button id="startTimer" class="btn-timer">▶️</button>
+                <button id="pauseTimer" class="btn-timer">⏸️</button>
+                <button id="resetTimer" class="btn-timer">🔄</button>
+            </div>
+            <button id="toggleTimer" class="btn-toggle-timer">⏱️</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

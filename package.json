@@ -1,0 +1,19 @@
+{
+  "name": "neetcode-250-tracker",
+  "version": "1.0.0",
+  "description": "NeetCode 250 - 30 Day Challenge Tracker",
+  "main": "api/index.js",
+  "scripts": {
+    "dev": "node api/index.js",
+    "start": "node api/index.js",
+    "build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.4",
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
